@@ -33,6 +33,9 @@ def farthest_point_sampling(arr, n_sample, start_idx=None):
     >>> print(point_idx)
         array([60, 39, 59, 21, 73])
     """
+    # NOTE: column major layout for best performance
+    arr = np.asfortranarray(arr)
+
     n_points, n_dim = arr.shape
 
     if (start_idx is None) or (start_idx < 0):
